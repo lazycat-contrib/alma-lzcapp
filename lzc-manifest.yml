@@ -4,47 +4,28 @@ application:
     - /
   upstreams:
     - location: /
-      # 服务以 host 网络运行，Web UI / API 监听宿主机 127.0.0.1:23001，经 host.lzcapp 暴露给应用网关
-      backend: http://host.lzcapp:23001
+      backend: http:/alma:23002
 services:
   alma:
     # upstream: ghcr.io/yetone/alma-server:0.4.3138
-    # cnb 交付：Action 首次运行后把此行改写为 docker.cnb.cool/<CNB_REPO_SLUG_LOWERCASE>/alma:<tag>@sha256:…
     image: docker.cnb.cool/dot-me/lazycat-community/alma:0.4.3138@sha256:aee4e9e3f32783c8b1ee13d2f6c10b44437fa1de6a3f11c02a334253661225fe
-    # 与上游 docker/alma-server/compose.yaml 一致：容器使用宿主机网络空间
-    network_mode: host
-    user: root
+     run_as: '1000:1000'
     environment:
-      # 见 lzc-deploy-params.yml
       - ALMA_TOOL_APPROVAL={{ .U.alma_tool_approval }}
-      - ALMA_PORT={{ .U.alma_port }}
+      - ALMA_PORT=23001
+      - ALMA_PROXY_HOST=0.0.0.0
+      - ALMA_PROXY_PORT=23002
       - ALMA_AUTO_UPDATE={{ .U.alma_auto_update }}
+      - PATH=/home/alma/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      - LANG=C.UTF-8
     healthcheck:
-      # 与镜像自带 HEALTHCHECK 一致：curl http://127.0.0.1:${ALMA_PORT:-23001}/api/health
       test:
         - CMD-SHELL
-        - curl -fsS http://127.0.0.1:${ALMA_PORT:-23001}/api/health >/dev/null || exit 1
+        - curl -fsS http://127.0.0.1:23002/api/health >/dev/null || exit 1
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 60s
     binds:
-      # 线程、设置、提供商密钥与 Agent 配置都在 /home/alma（容器内用户 alma 的家目录）
       - /lzcapp/var/alma:/home/alma
-usage: |
-  Alma 是 AI 智能体底座（herdr 的 GUI 客户端）的服务端：在本机运行 Claude Code、
-  Codex 等各类 Agent，并把每个 Agent 的进展显示为对话，随时从浏览器或配对的手机回复。
 
-  【打开应用】应用入口即 Alma 的 Web 界面，首次进入在「设置」中添加模型提供商与模型
-  （订阅类提供商的登录链接会提示在电脑端打开），之后即可开始对话。
-  【手机使用】在服务器上执行 `alma-server pair --token <token>`（容器内：
-  `docker exec -it alma alma-server pair --token <token>`），用 Alma 手机 App 扫描
-  输出的二维码完成配对。
-  【工具审批】由设置向导的「工具审批模式」决定：auto 直接执行、ask 在 Web 界面或
-  配对手机上确认、deny 一律拒绝。
-  【数据】线程、设置、提供商密钥与 Agent 配置保存在 /lzcapp/var/alma，升级不丢失，
-  备份时整目录拷走即可。
-  【自动更新】服务端默认每 30 分钟检查并自动更新自身；如需仅下载不安装或关闭更新，
-  可在设置向导中调整「自动更新」参数。
-  【安全提示】任何能访问该端口的人都能控制服务端（包括以 alma 用户身份执行 shell
-  命令），请保持端口仅在可信网络内暴露。
