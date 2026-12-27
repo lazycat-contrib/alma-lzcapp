@@ -1,0 +1,50 @@
+version: 1
+
+project:
+  root: .
+  build_config: lzc-build.yml
+  package_file: package.yml
+  output: dist/alma.lpk
+  target_arch: amd64
+
+update:
+  strategy: publish
+  allow_downgrade: false
+  version_source:
+    type: image
+    image: alma
+
+build:
+  toolchains: []
+  run_buildscript: false
+
+images:
+  - id: alma
+    target: service
+    service: alma
+    source: ghcr.io/yetone/alma-server
+    channel: stable
+    sort: semver
+    # 上游镜像 tag 为 0.4.XXXX（另有 latest 浮动 tag，不参与匹配）
+    tag_regex: '^[0-9]+\.[0-9]+\.[0-9]+$'
+    delivery:
+      # 镜像复制到 CNB 制品仓库并钉住 digest；官方商店要求 lazycat 交付，故不启用官方
+      mode: cnb
+
+release:
+  use_github_release_notes: true
+  store_changelog_format: plain
+  changelog_template: |
+    {{if .ReleaseNotes}}{{.ReleaseNotes}}{{else}}Release {{.Version}}{{end}}
+
+stores:
+  official:
+    # 仅发布喵喵（社区）商店：官方商店已有同应用上架，不提交官方审核
+    enabled: false
+    retry:
+      enabled: false
+  private:
+    enabled: true
+    skip_if_version_exists: true
+    name: Alma
+    summary: "AI 智能体底座 Alma 的懒猫微服打包：在本机运行 Claude Code、Codex 等 Agent，浏览器与手机随时对话（CNB 镜像交付）"

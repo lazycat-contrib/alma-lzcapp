@@ -1,0 +1,32 @@
+name: LazyCat LPK
+
+on:
+  # 每日检查上游 alma-server 镜像版本；GitHub Actions cron 为 UTC
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  lazycat:
+    uses: ca-x/lazycat-github-action/.github/workflows/lazycat.yml@v1
+    with:
+      operation: auto
+      config: .github/lazycat-action.yml
+      versioned-release-asset: true
+    # Organization Secrets must authorize this repository. A same-name
+    # Repository Secret overrides the Organization Secret.
+    secrets:
+      # CNB 镜像交付：CNB_REPO_SLUG_LOWERCASE 为 GitHub Variable（见 README），
+      # CNB_TOKEN 需具备制品仓库的推送与拉取权限。
+      CNB_TOKEN: ${{ secrets.CNB_TOKEN }}
+      # 喵喵（社区）商店凭据
+      APPSTORE_URL: ${{ secrets.APPSTORE_URL }}
+      APPSTORE_TOKEN: ${{ secrets.APPSTORE_TOKEN }}
+      APP_ID: ${{ secrets.APP_ID }}
+      PRIVATE_STORE_GROUP_CODES: ${{ secrets.PRIVATE_STORE_GROUP_CODES }}
+      # 可选：仓库 Website 同步（Administration: write）
+      GH_REPO_TOKEN: ${{ secrets.GH_REPO_TOKEN }}

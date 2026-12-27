@@ -1,0 +1,20 @@
+package: community.lazycat.app.alma
+version: 0.4.3119
+name: Alma
+description: "AI agent harness and headless server for Alma: run Claude Code, Codex and other agents, and chat with them from a browser or a paired phone"
+min_os_version: "1.5.0"
+homepage: https://github.com/yetone/alma
+author: yetone
+license: MIT
+
+locales:
+  zh:
+    name: "Alma"
+    description: "AI 智能体底座与 Alma 无头服务端：在本机运行 Claude Code、Codex 等各类 Agent，并通过浏览器或配对的手机随时与它们对话"
+  en:
+    name: "Alma"
+    description: "AI agent harness and headless server for Alma: run Claude Code, Codex and other agents, and chat with them from a browser or a paired phone"
+
+permissions:
+  required:
+    - net.internet
