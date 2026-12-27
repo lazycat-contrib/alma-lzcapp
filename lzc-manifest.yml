@@ -8,9 +8,9 @@ application:
       backend: http://host.lzcapp:{{ .U.alma_port }}/
 services:
   alma:
-    # upstream: ghcr.io/yetone/alma-server:0.4.3124
+    # upstream: ghcr.io/yetone/alma-server:0.4.3127
     # cnb 交付：Action 首次运行后把此行改写为 docker.cnb.cool/<CNB_REPO_SLUG_LOWERCASE>/alma:<tag>@sha256:…
-    image: docker.cnb.cool/dot-me/lazycat-community/alma:0.4.3124@sha256:0f405911525f8000a6a982bbbece7ecb5ff6dd62b48556e7aa2f1d959e201f4d
+    image: docker.cnb.cool/dot-me/lazycat-community/alma:0.4.3127@sha256:b39f7ae2b1480a764e8023a5048d2dc15ddad19a47b7a5dc63efe3bdf681a3a8
     # 与上游 docker/alma-server/compose.yaml 一致：容器使用宿主机网络空间
     network_mode: host
     user: root
