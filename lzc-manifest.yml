@@ -5,7 +5,7 @@ application:
   upstreams:
     - location: /
       # 服务以 host 网络运行，Web UI / API 监听宿主机 127.0.0.1:23001，经 host.lzcapp 暴露给应用网关
-      backend: http://host.lzcapp:{{ .U.alma_port }}/
+      backend: http://host.lzcapp:23001
 services:
   alma:
     # upstream: ghcr.io/yetone/alma-server:0.4.3129
