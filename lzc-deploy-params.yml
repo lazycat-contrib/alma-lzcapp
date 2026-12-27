@@ -6,12 +6,6 @@ params:
     default_value: "auto"
     optional: false
 
-  - id: alma_port
-    type: string
-    name: "Web UI Port"
-    description: "TCP port the Alma web UI and API listen on inside the app (1-65535, default 23001)"
-    default_value: "23001"
-    optional: true
 
   - id: alma_auto_update
     type: string
@@ -25,9 +19,7 @@ locales:
     alma_tool_approval:
       name: "工具审批模式"
       description: "智能体工具需要审批时的处理方式：auto（直接执行）、ask（在 Web 界面或配对手机上确认，两者都不在线则拒绝）、deny（一律拒绝）"
-    alma_port:
-      name: "Web 界面端口"
-      description: "Alma Web 界面与 API 在应用内监听的 TCP 端口（1-65535，默认 23001）"
+
     alma_auto_update:
       name: "自动更新"
       description: "服务端后台自更新：auto（检查并安装）、download（仅下载、按需安装）、0（关闭后台检查）"
@@ -35,9 +27,7 @@ locales:
     alma_tool_approval:
       name: "Tool Approval Mode"
       description: "What happens when an agent tool needs approval: auto (run it), ask (ask the web UI or a paired phone, refuse when neither is connected), deny (refuse it)"
-    alma_port:
-      name: "Web UI Port"
-      description: "TCP port the Alma web UI and API listen on inside the app (1-65535, default 23001)"
+
     alma_auto_update:
       name: "Auto Update"
       description: "Background self-update of the server: auto (check and install), download (download only and install on request), 0 (turn background checks off)"
