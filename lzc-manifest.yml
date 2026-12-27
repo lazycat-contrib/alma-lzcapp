@@ -13,6 +13,7 @@ services:
     image: docker.cnb.cool/dot-me/lazycat-community/alma:0.4.3124@sha256:0f405911525f8000a6a982bbbece7ecb5ff6dd62b48556e7aa2f1d959e201f4d
     # 与上游 docker/alma-server/compose.yaml 一致：容器使用宿主机网络空间
     network_mode: host
+    user: root
     environment:
       # 见 lzc-deploy-params.yml
       - ALMA_TOOL_APPROVAL={{ .U.alma_tool_approval }}
