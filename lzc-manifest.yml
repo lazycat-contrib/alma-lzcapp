@@ -7,8 +7,8 @@ application:
       backend: http:/alma:23002
 services:
   alma:
-    # upstream: ghcr.io/yetone/alma-server:0.4.3138
-    image: docker.cnb.cool/dot-me/lazycat-community/alma:0.4.3138@sha256:aee4e9e3f32783c8b1ee13d2f6c10b44437fa1de6a3f11c02a334253661225fe
+    # upstream: ghcr.io/yetone/alma-server:0.4.3139
+    image: docker.cnb.cool/dot-me/lazycat-community/alma:0.4.3139@sha256:0b1eef96df4ff0d28cad806a044bb252b686e49061ab3d9463b0c2e4a10fccba
     run_as: '1000:1000'
     environment:
       - ALMA_TOOL_APPROVAL={{ .U.alma_tool_approval }}
@@ -28,4 +28,3 @@ services:
       start_period: 60s
     binds:
       - /lzcapp/var/alma:/home/alma
-
