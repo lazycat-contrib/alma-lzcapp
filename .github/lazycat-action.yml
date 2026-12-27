@@ -30,6 +30,8 @@ images:
     delivery:
       # 镜像复制到 CNB 制品仓库并钉住 digest；官方商店要求 lazycat 交付，故不启用官方
       mode: cnb
+      # 镜像名：最终写入 Manifest 的引用为 docker.cnb.cool/${CNB_REPO_SLUG_LOWERCASE}/alma:<tag>@sha256:…
+      cnb_image: alma
 
 release:
   use_github_release_notes: true
