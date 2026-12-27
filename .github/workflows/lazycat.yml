@@ -18,8 +18,8 @@ jobs:
       config: .github/lazycat-action.yml
       versioned-release-asset: true
       # 显式传入 CNB 目标仓库（GitHub Variable CNB_REPO_SLUG_LOWERCASE，如 team/alma）
-      cnb-repo-slug: ${{ vars.CNB_REPO_SLUG_LOWERCASE }}
-    # Organization Secrets must authorize this repository. A same-name
+      cnb-repo-slug: dot-me/lazycat-community
+      # Organization Secrets must authorize this repository. A same-name
     # Repository Secret overrides the Organization Secret.
     secrets:
       # CNB 镜像交付：CNB_REPO_SLUG_LOWERCASE 为 GitHub Variable（见 README），
