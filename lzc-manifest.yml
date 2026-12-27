@@ -6,12 +6,11 @@ application:
     - location: /
       # 服务以 host 网络运行，Web UI / API 监听宿主机 127.0.0.1:23001，经 host.lzcapp 暴露给应用网关
       backend: http://host.lzcapp:{{ .U.alma_port }}/
-
 services:
   alma:
-    # upstream: ghcr.io/yetone/alma-server:0.4.3119
+    # upstream: ghcr.io/yetone/alma-server:0.4.3124
     # cnb 交付：Action 首次运行后把此行改写为 docker.cnb.cool/<CNB_REPO_SLUG_LOWERCASE>/alma:<tag>@sha256:…
-    image: ghcr.io/yetone/alma-server:0.4.3119
+    image: docker.cnb.cool/dot-me/lazycat-community/alma:0.4.3124@sha256:0f405911525f8000a6a982bbbece7ecb5ff6dd62b48556e7aa2f1d959e201f4d
     # 与上游 docker/alma-server/compose.yaml 一致：容器使用宿主机网络空间
     network_mode: host
     environment:
@@ -31,7 +30,6 @@ services:
     binds:
       # 线程、设置、提供商密钥与 Agent 配置都在 /home/alma（容器内用户 alma 的家目录）
       - /lzcapp/var/alma:/home/alma
-
 usage: |
   Alma 是 AI 智能体底座（herdr 的 GUI 客户端）的服务端：在本机运行 Claude Code、
   Codex 等各类 Agent，并把每个 Agent 的进展显示为对话，随时从浏览器或配对的手机回复。
