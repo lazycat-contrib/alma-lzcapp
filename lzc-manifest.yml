@@ -1,23 +1,19 @@
 application:
   subdomain: alma
-  public_path:
-    - /
   upstreams:
     - location: /
-      backend: http:/alma:23002
+      backend: http://alma:23002/
 services:
   alma:
     # upstream: ghcr.io/yetone/alma-server:0.4.3165
     image: docker.cnb.cool/dot-me/lazycat-community/alma:0.4.3165@sha256:164b76e56d6f3278e188b033851ab0771e4805c93ddb52b3e5e3e07fb73e1e19
     run_as: '1000:1000'
+    entrypoint: tini -g -- /bin/bash /lzcapp/pkg/content/start.sh
     environment:
       - ALMA_TOOL_APPROVAL={{ .U.alma_tool_approval }}
       - ALMA_PORT=23001
-      - ALMA_PROXY_HOST=0.0.0.0
-      - ALMA_PROXY_PORT=23002
+      - ALMA_ALLOWED_ORIGINS=https://{{ .S.AppDomain }}
       - ALMA_AUTO_UPDATE={{ .U.alma_auto_update }}
-      - PATH=/home/alma/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-      - LANG=C.UTF-8
     healthcheck:
       test:
         - CMD-SHELL

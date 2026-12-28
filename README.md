@@ -8,17 +8,18 @@ Claude Code、Codex 等各类 Agent，并通过浏览器或配对的手机随时
 - 版本跟随上游镜像 tag（`0.4.XXXX`），由 Action 每日检查并自动更新
 - 镜像交付：**CNB 模式**（复制到 CNB 制品仓库并钉住 digest），不提交官方商店
   （官方商店已有同应用上架）
-- 应用以 **host 网络**运行（与上游 `docker/alma-server/compose.yaml` 一致），
-  Web UI / API 经 `host.lzcapp` 暴露给应用网关
+- 需要懒猫系统 1.6.0+。应用使用容器网络，懒猫网关经 `alma:23002` 访问
+  容器内的 TCP 代理，再转发到 Alma 的 `127.0.0.1:23001`，无需映射宿主机端口。
 
 ## 文件
 
 | 文件 | 说明 |
 | --- | --- |
 | `package.yml` | 包元数据（名称、版本、权限声明） |
-| `lzc-manifest.yml` | 运行结构：host 网络、upstreams、健康检查、数据目录 |
+| `lzc-manifest.yml` | 运行结构：启动命令、upstreams、健康检查、数据目录 |
+| `content/` | 启动脚本和 TCP 代理，使用镜像自带的 Bash 和 Node.js |
 | `lzc-build.yml` | 构建配置 |
-| `lzc-deploy-params.yml` | 部署设置向导（工具审批模式必选，端口与自动更新可选） |
+| `lzc-deploy-params.yml` | 部署设置向导（工具审批模式必选，自动更新可选） |
 | `icon.png` | 应用图标（512×512） |
 | `.github/lazycat-action.yml` | Action 配置（镜像版本源、CNB 交付、商店策略） |
 | `.github/workflows/lazycat.yml` | 定时检查上游镜像并发布到喵喵商店的 workflow |
@@ -65,5 +66,6 @@ lzc-cli lpk info dist/alma.lpk
 
 - 上游服务默认每 30 分钟检查并自动更新自身；可通过设置向导的「自动更新」参数改为
   仅下载或关闭。
-- 任何能访问该端口的人都能控制服务端（包括以 alma 用户身份执行 shell 命令），
-  请保持端口仅在可信网络内暴露。
+- Web 入口要求懒猫登录，`ALMA_ALLOWED_ORIGINS` 只校验浏览器来源，不提供认证。
+  能访问服务的人可执行 shell 命令，请只授权可信用户，不要公开代理端口。
+- 容器网络下手机局域网直连可能不可用，需使用中继；`23019` 不是 Web 端口。
