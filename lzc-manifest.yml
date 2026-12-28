@@ -7,8 +7,8 @@ application:
       backend: http:/alma:23002
 services:
   alma:
-    # upstream: ghcr.io/yetone/alma-server:0.4.3139
-    image: docker.cnb.cool/dot-me/lazycat-community/alma:0.4.3139@sha256:0b1eef96df4ff0d28cad806a044bb252b686e49061ab3d9463b0c2e4a10fccba
+    # upstream: ghcr.io/yetone/alma-server:0.4.3165
+    image: docker.cnb.cool/dot-me/lazycat-community/alma:0.4.3165@sha256:164b76e56d6f3278e188b033851ab0771e4805c93ddb52b3e5e3e07fb73e1e19
     run_as: '1000:1000'
     environment:
       - ALMA_TOOL_APPROVAL={{ .U.alma_tool_approval }}
