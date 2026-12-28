@@ -1,3 +1,4 @@
+#!/bin/bash
 set -eu
 
 /opt/alma-server/runtime/node /lzcapp/pkg/content/proxy.mjs &
