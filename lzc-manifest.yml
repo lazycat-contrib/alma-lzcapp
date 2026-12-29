@@ -5,8 +5,8 @@ application:
       backend: http://alma:23002/
 services:
   alma:
-    # upstream: ghcr.io/yetone/alma-server:0.4.3166
-    image: docker.cnb.cool/dot-me/lazycat-community/alma:0.4.3166@sha256:784f5f23c7b57fd679bcfd7b04098b92629f452e474fe66c717e108a6442a81f
+    # upstream: ghcr.io/yetone/alma-server:0.4.3189
+    image: docker.cnb.cool/dot-me/lazycat-community/alma:0.4.3189@sha256:f294d6b6e5e8a411ae4399ab3a9876b463c7adf159f409163d014b52b94d02c7
     run_as: '1000:1000'
     entrypoint: tini -g -- /bin/bash /lzcapp/pkg/content/start.sh
     environment:
