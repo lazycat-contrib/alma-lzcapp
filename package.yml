@@ -1,5 +1,5 @@
 package: community.lazycat.app.alma
-version: 0.4.3189
+version: 0.4.3200
 name: Alma
 description: "AI agent harness and headless server for Alma: run Claude Code, Codex and other agents, and chat with them from a browser or a paired phone"
 min_os_version: "1.6.0"
